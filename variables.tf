@@ -61,6 +61,10 @@ Optional:
                 - target_multi_measure_name (optional)
             - table_name (required)
             - time_column (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -152,6 +156,11 @@ EOT
         time_column = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

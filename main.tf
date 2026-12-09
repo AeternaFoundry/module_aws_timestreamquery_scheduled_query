@@ -185,5 +185,14 @@ resource "aws_timestreamquery_scheduled_query" "timestreamquery_scheduled_querie
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
